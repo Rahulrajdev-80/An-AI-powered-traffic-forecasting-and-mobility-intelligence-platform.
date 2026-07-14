@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-void text-ink font-body antialiased;
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(90, 4, 15, 0.05), transparent 45%),
+      radial-gradient(circle at 88% 100%, rgba(90, 4, 15, 0.03), transparent 45%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(90, 4, 15, 0.18);
+  }
+
+  *:focus-visible {
+    outline: 2px solid #5a040f;
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f5eae0;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #dcc5ae;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .console-grid {
+    background-image:
+      linear-gradient(#dcc5ae20 1px, transparent 1px),
+      linear-gradient(90deg, #dcc5ae20 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .panel {
+    @apply bg-panel border border-hairline rounded-xl shadow-luxe relative;
+  }
+
+  .panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 1rem;
+    right: 1rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(90, 4, 15, 0.25), transparent);
+  }
+
+  .panel-raised {
+    @apply bg-panelraised border border-hairline rounded-xl shadow-luxe;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] tracking-[0.18em] uppercase text-muted;
+  }
+
+  .led {
+    @apply inline-block w-2 h-2 rounded-full;
+  }
+
+  .led-green {
+    @apply led bg-signal shadow-glowgreen animate-blip;
+  }
+
+  .led-caution {
+    @apply led bg-caution shadow-glowcaution animate-blip;
+  }
+
+  .led-red {
+    @apply led bg-critical shadow-glowred animate-blip;
+  }
+
+  .scanline {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
