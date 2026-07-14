@@ -139,5 +139,4 @@ Runs at `http://localhost:5173`, configured via `frontend/.env`
 
 
 ### Author
-###### Syed Mahammad Shareef
-###### Python Developer
+###### rahul raj , Python Developer
